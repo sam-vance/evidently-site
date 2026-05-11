@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulting — Evidently with Sam Vance</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* consulting register — quieter, deeper cream, more whitespace */
+body.consulting-page { background: var(--cream-warm); }
+.cs-section { background: var(--cream-warm); padding: 80px 0; border-bottom: 0.5px solid var(--rule-cream); }
+.cs-inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+.cs-overview { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: start; }
+.cs-overview .left .label-text { color: var(--blue); opacity: 0.6; font-style: italic; letter-spacing: 0.22em; text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 14px; }
+.cs-overview .left h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: clamp(32px, 3.8vw, 48px); color: var(--blue); text-transform: lowercase; letter-spacing: -0.025em; line-height: 1.0; }
+.cs-overview .left h2 em { font-style: italic; font-weight: 400; }
+.cs-overview .right p { font-size: 18px; color: var(--blue-deep); margin-bottom: 14px; line-height: 1.7; }
+.cs-overview .right p:first-child { font-style: italic; font-size: 20px; color: var(--blue); opacity: 0.9; }
+
+.services-table { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--rule-cream); border: 0.5px solid var(--rule-cream); margin-top: 48px; }
+.svc { background: var(--cream-warm); padding: 40px 36px; display: flex; flex-direction: column; gap: 14px; }
+.svc .svc-num { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 14px; color: var(--red-deep); }
+.svc h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 24px; color: var(--blue); text-transform: lowercase; letter-spacing: -0.01em; line-height: 1.12; }
+.svc h3 em { font-style: italic; font-weight: 400; }
+.svc .svc-summary { font-size: 16px; color: var(--blue-deep); opacity: 0.78; line-height: 1.6; font-style: italic; }
+.svc ul { list-style: none; margin-top: 12px; padding-top: 16px; border-top: 0.5px solid var(--rule-cream); }
+.svc ul li { font-size: 14px; color: var(--blue-deep); opacity: 0.75; padding: 6px 0 6px 16px; position: relative; line-height: 1.5; }
+.svc ul li::before { content: "→"; position: absolute; left: 0; color: var(--red); opacity: 0.7; }
+
+.engagement { background: var(--cream); border-top: 0.5px solid var(--rule-cream); border-bottom: 0.5px solid var(--rule-cream); }
+.engagement-inner { max-width: 1080px; margin: 0 auto; padding: 80px 32px; }
+.engagement-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; margin-bottom: 48px; padding-bottom: 32px; border-bottom: 0.5px solid var(--rule-cream); }
+.engagement-head .label-text { color: var(--blue); opacity: 0.6; font-style: italic; letter-spacing: 0.22em; text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 14px; }
+.engagement-head h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 40px); color: var(--blue); text-transform: lowercase; letter-spacing: -0.02em; line-height: 1.05; }
+.engagement-head h2 em { font-style: italic; font-weight: 400; }
+.engagement-head .right p { font-size: 17px; color: var(--blue-deep); margin-bottom: 14px; line-height: 1.65; font-style: italic; opacity: 0.8; }
+
+.engagement-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.step { padding: 28px 28px 28px 0; padding-left: 28px; border-left: 0.5px solid var(--rule-cream); position: relative; }
+.step:first-child { border-left: none; padding-left: 0; }
+.step .step-num { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: 64px; color: var(--red); line-height: 0.9; opacity: 0.85; letter-spacing: -0.04em; }
+.step h4 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 19px; color: var(--blue); text-transform: lowercase; letter-spacing: -0.01em; margin-top: 14px; margin-bottom: 10px; }
+.step h4 em { font-style: italic; font-weight: 400; }
+.step p { font-size: 14px; color: var(--blue-deep); opacity: 0.75; line-height: 1.55; font-style: italic; }
+
+.clients { background: var(--cream-warm); padding: 80px 0; border-bottom: 0.5px solid var(--rule-cream); }
+.clients-inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+.clients-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+.client { background: var(--cream); border: 0.5px solid var(--rule-cream); padding: 28px 32px; }
+.client .client-type { font-style: italic; letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; color: var(--red-deep); margin-bottom: 12px; display: block; }
+.client h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 20px; color: var(--blue); text-transform: lowercase; letter-spacing: -0.01em; margin-bottom: 10px; line-height: 1.15; }
+.client h3 em { font-style: italic; font-weight: 400; }
+.client p { font-size: 15px; color: var(--blue-deep); opacity: 0.78; line-height: 1.6; }
+
+.inquiry { background: var(--blue); color: var(--cream); padding: 96px 0; }
+.inquiry-inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.inquiry .label-text { color: var(--red); font-style: italic; letter-spacing: 0.22em; text-transform: uppercase; font-size: 11px; margin-bottom: 18px; display: block; }
+.inquiry h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 56px); color: var(--cream); text-transform: lowercase; letter-spacing: -0.025em; line-height: 1.0; margin-bottom: 22px; }
+.inquiry h2 em { font-style: italic; font-weight: 400; }
+.inquiry .blurb { font-size: 17px; color: var(--cream); opacity: 0.78; font-style: italic; max-width: 440px; line-height: 1.6; margin-bottom: 28px; }
+.inquiry-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 440px; }
+.inquiry-meta .item label { display: block; color: var(--red); font-style: italic; letter-spacing: 0.2em; text-transform: uppercase; font-size: 10px; opacity: 0.75; margin-bottom: 6px; }
+.inquiry-meta .item span { color: var(--cream); font-size: 14px; opacity: 0.9; }
+
+.inquiry-form { background: rgba(245,240,232,0.04); border: 1px solid rgba(245,240,232,0.18); padding: 36px; }
+.inquiry-form .form-row { margin-bottom: 18px; }
+.inquiry-form label { display: block; color: var(--red); font-style: italic; letter-spacing: 0.18em; text-transform: uppercase; font-size: 10px; opacity: 0.85; margin-bottom: 8px; }
+.inquiry-form input, .inquiry-form textarea, .inquiry-form select {
+  width: 100%; background: rgba(245,240,232,0.06); border: 1px solid rgba(245,240,232,0.22); border-radius: 2px;
+  padding: 12px 14px; color: var(--cream); font-family: "EB Garamond", Georgia, serif; font-size: 16px; outline: none;
+  font-style: italic;
+}
+.inquiry-form input::placeholder, .inquiry-form textarea::placeholder { color: rgba(245,240,232,0.4); font-style: italic; }
+.inquiry-form input:focus, .inquiry-form textarea:focus, .inquiry-form select:focus { border-color: var(--cream); }
+.inquiry-form textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+.inquiry-form .form-actions { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.inquiry-form .form-actions .small { font-style: italic; font-size: 12px; color: var(--cream); opacity: 0.6; }
+
+@media (max-width: 800px) {
+  .cs-overview { grid-template-columns: 1fr; gap: 32px; }
+  .services-table { grid-template-columns: 1fr; }
+  .engagement-head { grid-template-columns: 1fr; gap: 24px; }
+  .engagement-steps { grid-template-columns: 1fr 1fr; }
+  .clients-grid { grid-template-columns: 1fr; }
+  .inquiry-inner { grid-template-columns: 1fr; gap: 36px; }
+}
+</style>
+</head>
+<body class="consulting-page" data-screen-label="Consulting">
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="vmark"><svg viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg"><rect class="v-bar" width="38" height="38" fill="#1845C8"/><path class="v-path" d="M7 8 L19 30 L31 8 L26.5 8 L19 22 L11.5 8 Z" fill="#E8593C"/><rect x="18.6" y="8" width="0.8" height="22" fill="#1845C8"/></svg></span>
+      <span class="word">evidently<span class="ampersand">with Sam Vance</span></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="episodes.html">Episodes</a>
+      <a class="nav-link" href="live.html">Live</a>
+      <a class="nav-link" href="newsletter.html">Newsletter</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link active" href="consulting.html">Consulting</a>
+      <a class="btn btn-red btn-subscribe" href="#inquiry">Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero" style="background: var(--cream-warm);">
+  <div class="page-hero-inner">
+    <div>
+      <span class="label-text">Consulting practice — state &amp; local governments</span>
+      <h1>work with <em>sam.</em></h1>
+    </div>
+    <div>
+      <p class="blurb">A consulting practice for state and local governments, policy organizations, and program operators. Federal program evaluation, technical assistance for SNAP and TANF, evidence synthesis. The work is rigorous and on the record.</p>
+    </div>
+  </div>
+</header>
+
+<section class="cs-section">
+  <div class="cs-inner">
+    <div class="cs-overview">
+      <div class="left">
+        <span class="label-text">The practice</span>
+        <h2>three lines of work, <em>one analyst.</em></h2>
+      </div>
+      <div class="right">
+        <p>I take engagements where the question is the kind a federal evaluation would actually answer: does this program design do what it is supposed to do, for whom, and at what cost?</p>
+        <p>Work is delivered as memos, briefings, and working sessions — not as decks for the sake of decks. Every claim is footnoted; every data set is on the appendix. State and local governments are the core clientele.</p>
+      </div>
+    </div>
+
+    <div class="services-table">
+      <article class="svc">
+        <span class="svc-num">i.</span>
+        <h3>program evaluation</h3>
+        <p class="svc-summary">Federal program assessment, SNAP and TANF technical assistance, evidence synthesis for state and local programs.</p>
+        <ul>
+          <li>Federal evaluation design</li>
+          <li>Mixed-methods studies (admin + qual.)</li>
+          <li>State waiver analysis &amp; review</li>
+          <li>SNAP &amp; TANF technical assistance</li>
+          <li>Outcomes &amp; impact reporting</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <span class="svc-num">ii.</span>
+        <h3>policy advisory</h3>
+        <p class="svc-summary">State agency consulting, legislative research, benefit access strategy and program redesign.</p>
+        <ul>
+          <li>State agency strategy</li>
+          <li>Legislative testimony &amp; briefs</li>
+          <li>Benefit-access redesign</li>
+          <li>Administrative-burden reduction</li>
+          <li>Cross-program coordination</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <span class="svc-num">iii.</span>
+        <h3>research translation</h3>
+        <p class="svc-summary">Making complex federal evidence usable for policymakers, practitioners, agency staff, and the public.</p>
+        <ul>
+          <li>Plain-language briefings &amp; memos</li>
+          <li>Public-facing explainers</li>
+          <li>Workshop &amp; convening facilitation</li>
+          <li>Internal training for agency staff</li>
+          <li>Press &amp; expert testimony support</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="engagement">
+  <div class="engagement-inner">
+    <div class="engagement-head">
+      <div class="left">
+        <span class="label-text">Engagement model</span>
+        <h2>how the work <em>moves.</em></h2>
+      </div>
+      <div class="right">
+        <p>Most engagements run six to twelve weeks. Some are a single working memo. Some are multi-year evaluations. The shape follows the question; the rigor does not.</p>
+      </div>
+    </div>
+
+    <div class="engagement-steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h4>scope.</h4>
+        <p>A 45-minute conversation, no charge. What is the question, who is it for, when do you need it.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h4>proposal.</h4>
+        <p>A two-page memo: question, method, deliverables, timeline, fee. Plain language. No surprises.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h4>work.</h4>
+        <p>Data, interviews, synthesis. Weekly check-ins. Drafts shared early and often. Nothing held to the end.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">04</span>
+        <h4>handoff.</h4>
+        <p>Final memo or briefing, plus a working session with your team. Findings live on the record.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients">
+  <div class="clients-inner">
+    <header class="section-head" style="margin-bottom: 0; padding-bottom: 28px;">
+      <div class="section-head-left">
+        <span class="label">Who I work with</span>
+        <h2>client types.</h2>
+      </div>
+      <div class="section-head-right">
+        Engagement references and prior work samples available on request, subject to client confidentiality.
+      </div>
+    </header>
+
+    <div class="clients-grid">
+      <article class="client">
+        <span class="client-type">State agencies</span>
+        <h3>state human services &amp; <em>workforce agencies.</em></h3>
+        <p>State-level SNAP, TANF, and workforce agencies designing waivers, evaluating pilots, or rebuilding benefit-access systems.</p>
+      </article>
+      <article class="client">
+        <span class="client-type">Local government</span>
+        <h3>county &amp; city <em>program operators.</em></h3>
+        <p>Counties and cities running the front-line program operations — case management, eligibility, benefit delivery. Practical, on the ground.</p>
+      </article>
+      <article class="client">
+        <span class="client-type">Policy organizations</span>
+        <h3>research orgs &amp; <em>think tanks.</em></h3>
+        <p>Policy organizations and research groups that need a federal-evaluation hand on a specific study, brief, or evidence review.</p>
+      </article>
+      <article class="client">
+        <span class="client-type">Philanthropic</span>
+        <h3>funders &amp; <em>foundations.</em></h3>
+        <p>Funders evaluating program portfolios, scoping new initiatives, or commissioning evidence syntheses on safety-net questions.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="inquiry" id="inquiry">
+  <div class="inquiry-inner">
+    <div>
+      <span class="label-text">Start an engagement</span>
+      <h2>send the <em>brief.</em></h2>
+      <p class="blurb">Fastest path is a short note describing the question, the timeline, and the audience. I read everything. Most replies go out within two business days.</p>
+      <div class="inquiry-meta">
+        <div class="item"><label>Direct</label><span>sam@evidently.work</span></div>
+        <div class="item"><label>Based</label><span>Washington, D.C.</span></div>
+        <div class="item"><label>Engagements</label><span>State, local, philanthropic</span></div>
+        <div class="item"><label>Lead time</label><span>4–8 weeks typical</span></div>
+      </div>
+    </div>
+
+    <form class="inquiry-form" onsubmit="event.preventDefault();">
+      <div class="form-row">
+        <label>Your name</label>
+        <input type="text" placeholder="First and last name">
+      </div>
+      <div class="form-row">
+        <label>Organization &amp; role</label>
+        <input type="text" placeholder="e.g. Director of Programs, State HHS">
+      </div>
+      <div class="form-row">
+        <label>Email</label>
+        <input type="email" placeholder="you@org.gov">
+      </div>
+      <div class="form-row">
+        <label>What's the question</label>
+        <textarea placeholder="A few sentences on what you're trying to figure out, who the work is for, and when you need it."></textarea>
+      </div>
+      <div class="form-actions">
+        <span class="small">No attachments needed. We'll set a call from here.</span>
+        <button class="btn btn-red" type="submit">Send brief →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer on-blue">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="footer-word">evidently</div><span class="footer-sub">with Sam Vance</span><p>A media brand and consulting practice on poverty in America and the federal social safety net.</p></div>
+    <div class="footer-col"><h4>Watch</h4><ul><li><a href="episodes.html">All episodes</a></li><li><a href="live.html">Live schedule</a></li><li><a href="#">YouTube</a></li><li><a href="#">TikTok</a></li></ul></div>
+    <div class="footer-col"><h4>Read</h4><ul><li><a href="newsletter.html">The newsletter</a></li><li><a href="#">Essay archive</a></li><li><a href="#">Press kit</a></li></ul></div>
+    <div class="footer-col"><h4>Practice</h4><ul><li><a href="consulting.html">Consulting</a></li><li><a href="about.html">About Sam</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Evidently with Sam Vance.</span><span>Made with intent in Washington, D.C.</span></div>
+</footer>
+
+</body>
+</html>
