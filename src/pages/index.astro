@@ -1,0 +1,293 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import EpisodeCard from '../components/EpisodeCard.astro';
+import SubscribeBand from '../components/SubscribeBand.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allEpisodes = await getCollection('episodes');
+const sorted = allEpisodes.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featured = sorted.find(e => e.data.featured) ?? sorted[0];
+const gridEpisodes = sorted.slice(0, 6);
+---
+
+<Base
+  title="Evidently — with Sam Vance"
+  description="Evidence-based video essays and live commentary on poverty in America and the federal social safety net — from someone who spent a decade inside these programs."
+>
+  <Nav activePage="episodes" />
+
+  <!-- ============ HERO ============ -->
+  <header class="hero on-blue">
+    <div class="hero-bg-v" aria-hidden="true">V</div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          Evidence-based policy &nbsp;·&nbsp; actually watchable
+        </div>
+        <h1>the research is in.<br><em>someone should probably say something.</em></h1>
+        <p class="lede">Long-form video essays and live commentary on poverty and the American safety net — from someone who spent a decade inside these programs.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-red" href="#episodes">Watch the work →</a>
+          <a class="btn btn-outline-cream" href="/consulting">Work with Sam</a>
+        </div>
+        <div class="hero-credit">
+          <div class="item">
+            <label>Host &amp; analyst</label>
+            <span>Sam Vance, MPP</span>
+          </div>
+          <div class="item">
+            <label>Subject</label>
+            <span>SNAP · TANF · the safety net</span>
+          </div>
+          <div class="item">
+            <label>Published</label>
+            <span>Weekly · since 2024</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-feature" aria-label="Featured episode">
+        <div class="hero-feature-card">
+          <div class="hero-feature-thumb">
+            {featured?.data.youtubeId ? (
+              <img
+                src={`https://img.youtube.com/vi/${featured.data.youtubeId}/maxresdefault.jpg`}
+                alt={featured.data.title}
+                style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
+              />
+            ) : (
+              <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(245,240,232,0.06) 0 14px,rgba(245,240,232,0) 14px 28px);"></div>
+            )}
+            <span class="badge">New this week</span>
+            <span class="play" aria-hidden="true"></span>
+            {!featured?.data.youtubeId && <span class="placeholder-label">episode artwork</span>}
+          </div>
+          <div class="hero-feature-meta">
+            <span class="ep-label">Featured · {featured?.data.format} · {featured?.data.runtime}</span>
+            <h3>{featured?.data.title}</h3>
+            <span class="ep-meta">{featured?.data.description}</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- jump strip -->
+  <div class="jump-strip">
+    <div class="jump-strip-inner">
+      <span class="label-text">Jump to</span>
+      <a href="#episodes">Episodes ↓</a>
+      <span class="div"></span>
+      <a href="#newsletter">Newsletter ↓</a>
+      <span class="div"></span>
+      <a href="#consulting">Consulting ↓</a>
+      <span class="div"></span>
+      <a href="#about">About Sam ↓</a>
+    </div>
+  </div>
+
+  <!-- ============ EPISODE GRID ============ -->
+  <section class="section" id="episodes">
+    <div class="section-inner">
+      <header class="section-head">
+        <div class="section-head-left">
+          <span class="label">Episodes — the back catalog</span>
+          <h2>what the evidence <em>actually says.</em></h2>
+        </div>
+        <div class="section-head-right">
+          A working archive of video essays, live streams, and short pieces. Filter by format or topic, or browse the whole catalog.
+        </div>
+      </header>
+
+      <div class="filter-bar" id="filter-bar">
+        <div class="filter-group">
+          <span class="label-text">Format</span>
+          <button class="chip active" data-filter="format" data-value="all">All</button>
+          <button class="chip" data-filter="format" data-value="Video essay">Video essay</button>
+          <button class="chip" data-filter="format" data-value="YouTube Live">YouTube Live</button>
+          <button class="chip" data-filter="format" data-value="Short clip">Short clips</button>
+        </div>
+        <div class="filter-group">
+          <span class="label-text">Topic</span>
+          <button class="chip" data-filter="topic" data-value="SNAP">SNAP</button>
+          <button class="chip" data-filter="topic" data-value="TANF">TANF</button>
+          <button class="chip" data-filter="topic" data-value="Cash assistance">Cash assistance</button>
+          <button class="chip" data-filter="topic" data-value="Work requirements">Work requirements</button>
+          <button class="chip" data-filter="topic" data-value="Medicaid">Medicaid</button>
+        </div>
+      </div>
+
+      <div class="ep-grid" id="ep-grid">
+        {gridEpisodes.map(ep => (
+          <EpisodeCard
+            title={ep.data.title}
+            date={ep.data.date}
+            format={ep.data.format}
+            runtime={ep.data.runtime}
+            description={ep.data.description}
+            tint={ep.data.tint}
+            youtubeId={ep.data.youtube_id}
+            href={`/episodes/${ep.slug}`}
+          />
+        ))}
+      </div>
+
+      <div class="section-foot">
+        <a class="btn btn-outline-blue" href="/episodes">Browse the full archive →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER PULL QUOTE ============ -->
+  <section class="pullquote-section" id="newsletter">
+    <div class="pullquote-inner">
+      <div class="pullquote">
+        <span class="label-text">Newsletter — monthly</span>
+        <h2>the evidence, <em>translated.</em></h2>
+        <p class="blurb">A monthly essay translating federal program data into the language of the people who actually have to make decisions with it. Free, once a month, no padding.</p>
+        <a class="btn btn-red" href="https://substack.com" target="_blank" rel="noopener">Read on Substack →</a>
+      </div>
+      <article class="pullquote-essay">
+        <span class="essay-label">Latest essay · May 2026</span>
+        <h3>what we owe the 23 families.</h3>
+        <p>In 1997, when TANF replaced AFDC, 68 of every 100 families with children in poverty received cash assistance. Today, that number is 23. The program didn't disappear. Block grants did exactly what block grants were designed to do.</p>
+        <p>Here is what the evidence says about where the other 45 families went — and what eight states are doing about it.</p>
+        <a class="readmore" href="/newsletter">Read the full essay →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SUBSCRIBE ============ -->
+  <SubscribeBand />
+
+  <!-- ============ CONSULTING TEASER ============ -->
+  <section class="consulting-section" id="consulting">
+    <div class="consulting-inner">
+      <header class="consulting-head">
+        <div>
+          <span class="label-text">Consulting practice</span>
+          <h2>work with sam.</h2>
+        </div>
+        <div class="desc">
+          <p>A consulting practice for state and local governments, policy organizations, and program operators. Federal program evaluation, technical assistance for SNAP and TANF, and evidence synthesis — drawn from a decade inside these programs.</p>
+          <p>Same identity. Different register. The work is rigorous and on the record.</p>
+        </div>
+      </header>
+
+      <div class="consulting-grid">
+        <article class="service">
+          <span class="num">i.</span>
+          <h3>program evaluation</h3>
+          <p>Federal program assessment, SNAP and TANF technical assistance, evidence synthesis.</p>
+          <ul>
+            <li>Federal evaluation design</li>
+            <li>Mixed-methods studies</li>
+            <li>State waiver analysis</li>
+          </ul>
+        </article>
+        <article class="service">
+          <span class="num">ii.</span>
+          <h3>policy advisory</h3>
+          <p>State agency consulting, legislative research, benefit access strategy and design.</p>
+          <ul>
+            <li>State agency strategy</li>
+            <li>Legislative testimony</li>
+            <li>Benefit-access redesign</li>
+          </ul>
+        </article>
+        <article class="service">
+          <span class="num">iii.</span>
+          <h3>research translation</h3>
+          <p>Making complex federal evidence usable for policymakers, practitioners, and the public.</p>
+          <ul>
+            <li>Briefings &amp; memos</li>
+            <li>Public-facing explainers</li>
+            <li>Workshop facilitation</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="consulting-cta">
+        <p class="pitch">"Bring me in when the question is: <em>does this actually work, and for whom?"</em></p>
+        <a class="btn btn-blue" href="/consulting">See the full practice →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT STRIP ============ -->
+  <section class="about-strip" id="about">
+    <div class="about-inner">
+      <div class="about-photo">
+        <span class="corner-mark">V</span>
+        <span class="ph-label">Portrait — Sam Vance, on the record</span>
+      </div>
+      <div class="about-content">
+        <span class="label" style="color:var(--red-deep); display:block; margin-bottom: 14px;">About Sam Vance</span>
+        <h2>a decade inside <em>these programs.</em></h2>
+        <p>I spent ten years running federal evaluations of public-service programs and providing technical assistance to SNAP and TANF programs at state and local level.</p>
+        <p>Evidently is what I made when I realized the research was sitting in PDFs that nobody outside the field reads, while the public conversation about poverty in America was running on assumptions the evidence had already retired. It is a video essay channel, a monthly newsletter, and a consulting practice — the same questions, three registers.</p>
+        <p>I am not selling a worldview. I am translating the data.</p>
+        <div class="about-bio-meta">
+          <div class="item">
+            <label>Training</label>
+            <span>MPP, public policy &amp; econometrics</span>
+          </div>
+          <div class="item">
+            <label>Federal career</label>
+            <span>10 yrs — SNAP, TANF, program evaluation</span>
+          </div>
+          <div class="item">
+            <label>Now based</label>
+            <span>Washington, D.C.</span>
+          </div>
+          <div class="item">
+            <label>Published in</label>
+            <span>peer-reviewed &amp; agency briefs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
+
+<script>
+  const filterBar = document.getElementById('filter-bar');
+  const grid = document.getElementById('ep-grid');
+
+  if (filterBar && grid) {
+    let activeFormat = 'all';
+    let activeTopic = 'all';
+
+    filterBar.addEventListener('click', (e) => {
+      const chip = (e.target as HTMLElement).closest('.chip') as HTMLButtonElement | null;
+      if (!chip) return;
+
+      const filterType = chip.dataset.filter;
+      const value = chip.dataset.value ?? 'all';
+
+      if (filterType === 'format') {
+        filterBar.querySelectorAll('[data-filter="format"]').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeFormat = value;
+      } else if (filterType === 'topic') {
+        const wasActive = chip.classList.contains('active');
+        filterBar.querySelectorAll('[data-filter="topic"]').forEach(c => c.classList.remove('active'));
+        if (!wasActive) { chip.classList.add('active'); activeTopic = value; }
+        else { activeTopic = 'all'; }
+      }
+
+      grid.querySelectorAll<HTMLElement>('.ep-card').forEach(card => {
+        const cardFormat = card.querySelector('.format')?.textContent ?? '';
+        const cardTitle = card.querySelector('.ep-card-title')?.textContent ?? '';
+        const matchFormat = activeFormat === 'all' || cardFormat.trim() === activeFormat;
+        const matchTopic = activeTopic === 'all';
+        card.style.display = (matchFormat && matchTopic) ? '' : 'none';
+      });
+    });
+  }
+</script>

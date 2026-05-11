@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import SubscribeBand from '../components/SubscribeBand.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Consulting — Evidently with Sam Vance"
+  description="A consulting practice for state and local governments and policy organizations. Federal program evaluation, SNAP and TANF technical assistance, evidence synthesis."
+>
+  <Nav activePage="consulting" />
+
+  <div class="page-hero" style="background:var(--cream-warm);">
+    <div class="page-hero-inner">
+      <div>
+        <span class="label-text">State &amp; local government · policy organizations</span>
+        <h1>the consulting <em>practice.</em></h1>
+      </div>
+      <p class="blurb">Federal program evaluation, technical assistance for SNAP and TANF, and evidence synthesis — drawn from a decade inside these programs. Rigorous. On the record.</p>
+    </div>
+  </div>
+
+  <section class="consulting-section" style="border-top:none;">
+    <div class="consulting-inner">
+      <div class="consulting-grid">
+        <article class="service">
+          <span class="num">i.</span>
+          <h3>program evaluation</h3>
+          <p>Federal program assessment, SNAP and TANF technical assistance, evidence synthesis.</p>
+          <ul>
+            <li>Federal evaluation design</li>
+            <li>Mixed-methods studies</li>
+            <li>State waiver analysis</li>
+            <li>Randomized control trial support</li>
+          </ul>
+        </article>
+        <article class="service">
+          <span class="num">ii.</span>
+          <h3>policy advisory</h3>
+          <p>State agency consulting, legislative research, benefit access strategy and design.</p>
+          <ul>
+            <li>State agency strategy</li>
+            <li>Legislative testimony</li>
+            <li>Benefit-access redesign</li>
+            <li>Regulatory analysis</li>
+          </ul>
+        </article>
+        <article class="service">
+          <span class="num">iii.</span>
+          <h3>research translation</h3>
+          <p>Making complex federal evidence usable for policymakers, practitioners, and the public.</p>
+          <ul>
+            <li>Briefings &amp; memos</li>
+            <li>Public-facing explainers</li>
+            <li>Workshop facilitation</li>
+            <li>Stakeholder communications</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="consulting-cta" style="margin-bottom:0;">
+        <p class="pitch">"Bring me in when the question is: <em>does this actually work, and for whom?"</em></p>
+        <a class="btn btn-blue" href="#inquiry">Start the conversation →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inquiry form -->
+  <section class="section" id="inquiry" style="background:var(--cream); border-top:0.5px solid var(--rule-cream);">
+    <div class="section-inner" style="max-width:680px;">
+      <header class="section-head" style="margin-bottom:48px;">
+        <div class="section-head-left">
+          <span class="label">Get in touch</span>
+          <h2>start an <em>inquiry.</em></h2>
+        </div>
+      </header>
+
+      <form id="inquiry-form" style="display:flex; flex-direction:column; gap:24px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+          <div class="field-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your name">
+          </div>
+          <div class="field-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="your@org.gov">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="org">Organization &amp; role</label>
+          <input type="text" id="org" name="org" required placeholder="e.g. State of Oregon, SNAP Director">
+        </div>
+        <div class="field-group">
+          <label for="brief">What are you working on?</label>
+          <textarea id="brief" name="brief" rows="6" placeholder="Describe the question, project, or problem you're trying to solve."></textarea>
+        </div>
+        <div>
+          <button class="btn btn-blue" type="submit">Send inquiry</button>
+        </div>
+      </form>
+      <div id="inquiry-success" style="display:none; padding:32px; background:var(--blue-tint); border:0.5px solid var(--rule);" role="alert">
+        <p style="font-family:'Playfair Display',Georgia,serif; font-size:22px; color:var(--blue); margin-bottom:10px;">Got it.</p>
+        <p style="font-style:italic; color:var(--blue-deep); opacity:0.8;">I'll be in touch within two business days. If you have urgent materials to share, email them directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <SubscribeBand />
+  <Footer />
+</Base>
+
+<style>
+  .field-group { display: flex; flex-direction: column; gap: 8px; }
+  .field-group label {
+    font-family: "EB Garamond", Georgia, serif; font-style: italic;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red-deep);
+  }
+  .field-group input, .field-group textarea {
+    font-family: "EB Garamond", Georgia, serif; font-size: 17px;
+    padding: 14px 16px; border: 0.5px solid var(--rule-cream); border-radius: 2px;
+    background: var(--white); color: var(--ink); outline: none;
+    transition: border-color 150ms ease;
+    resize: vertical;
+  }
+  .field-group input:focus, .field-group textarea:focus { border-color: var(--blue); }
+</style>
+
+<script>
+  const form = document.getElementById('inquiry-form') as HTMLFormElement;
+  const success = document.getElementById('inquiry-success');
+  if (form && success) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      success.style.display = 'block';
+    });
+  }
+</script>

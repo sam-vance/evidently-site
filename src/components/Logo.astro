@@ -1,0 +1,17 @@
+---
+interface Props {
+  href?: string;
+}
+const { href = '/' } = Astro.props;
+---
+
+<a href={href} class="logo" aria-label="Evidently home">
+  <span class="vmark" aria-hidden="true">
+    <svg viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg">
+      <rect width="38" height="38" fill="#1845C8"/>
+      <path d="M7 8 L19 30 L31 8 L26.5 8 L19 22 L11.5 8 Z" fill="#E8593C"/>
+      <rect x="18.6" y="8" width="0.8" height="22" fill="#1845C8"/>
+    </svg>
+  </span>
+  <span class="word">evidently<span class="ampersand">with Sam Vance</span></span>
+</a>

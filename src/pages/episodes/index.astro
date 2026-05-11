@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import SubscribeBand from '../../components/SubscribeBand.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allEpisodes = await getCollection('episodes');
+const sorted = allEpisodes.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const formats = ['Video essay', 'YouTube Live', 'Short clip'];
+const topics = ['SNAP', 'TANF', 'Cash assistance', 'Work requirements', 'Medicaid'];
+---
+
+<Base
+  title="Episodes — Evidently with Sam Vance"
+  description="The full archive of video essays, live streams, and short clips on poverty in America and the federal social safety net."
+>
+  <Nav activePage="episodes" />
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div>
+        <span class="label-text">Video essays · YouTube Live · short clips</span>
+        <h1>the back <em>catalog.</em></h1>
+      </div>
+      <p class="blurb">A working archive of every episode. Filter by format or topic, or scroll the whole thing. New episodes every week.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="filter-bar" id="filter-bar">
+        <div class="filter-group">
+          <span class="label-text">Format</span>
+          <button class="chip active" data-filter="format" data-value="all">All</button>
+          {formats.map(f => (
+            <button class="chip" data-filter="format" data-value={f}>{f}</button>
+          ))}
+        </div>
+        <div class="filter-group">
+          <span class="label-text">Topic</span>
+          {topics.map(t => (
+            <button class="chip" data-filter="topic" data-value={t}>{t}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="ep-grid" id="ep-grid">
+        {sorted.map(ep => (
+          <EpisodeCard
+            title={ep.data.title}
+            date={ep.data.date}
+            format={ep.data.format}
+            runtime={ep.data.runtime}
+            description={ep.data.description}
+            tint={ep.data.tint}
+            youtubeId={ep.data.youtube_id}
+            href={`/episodes/${ep.slug}`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SubscribeBand />
+  <Footer />
+</Base>
+
+<script>
+  const filterBar = document.getElementById('filter-bar');
+  const grid = document.getElementById('ep-grid');
+
+  if (filterBar && grid) {
+    let activeFormat = 'all';
+    let activeTopic = 'all';
+
+    filterBar.addEventListener('click', (e) => {
+      const chip = (e.target as HTMLElement).closest('.chip') as HTMLButtonElement | null;
+      if (!chip) return;
+
+      const filterType = chip.dataset.filter;
+      const value = chip.dataset.value ?? 'all';
+
+      if (filterType === 'format') {
+        filterBar.querySelectorAll('[data-filter="format"]').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeFormat = value;
+      } else if (filterType === 'topic') {
+        const wasActive = chip.classList.contains('active');
+        filterBar.querySelectorAll('[data-filter="topic"]').forEach(c => c.classList.remove('active'));
+        if (!wasActive) { chip.classList.add('active'); activeTopic = value; }
+        else { activeTopic = 'all'; }
+      }
+
+      grid.querySelectorAll<HTMLElement>('.ep-card').forEach(card => {
+        const cardFormat = card.querySelector('.format')?.textContent?.trim() ?? '';
+        const matchFormat = activeFormat === 'all' || cardFormat === activeFormat;
+        const matchTopic = activeTopic === 'all';
+        card.style.display = (matchFormat && matchTopic) ? '' : 'none';
+      });
+    });
+  }
+</script>

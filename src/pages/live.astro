@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import SubscribeBand from '../components/SubscribeBand.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Live — Evidently with Sam Vance"
+  description="Upcoming Thursday-night live streams and the VOD archive. Evidence-based commentary on poverty and the American safety net, live."
+>
+  <Nav activePage="live" />
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div>
+        <span class="label-text">YouTube Live · every Thursday</span>
+        <h1>live <em>schedule.</em></h1>
+      </div>
+      <p class="blurb">Thursday nights, 8 PM ET. Real-time analysis of federal program data, policy developments, and audience Q&A.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <header class="section-head">
+        <div class="section-head-left">
+          <span class="label">Upcoming</span>
+          <h2>next <em>on air.</em></h2>
+        </div>
+      </header>
+
+      <div class="live-grid">
+        <div class="live-card">
+          <div class="date-block">
+            <div class="month">May</div>
+            <div class="day">15</div>
+            <div class="day-of-week">Thursday</div>
+          </div>
+          <div class="live-content">
+            <div class="live-meta">
+              <span class="live-dot"></span>
+              YouTube Live · 8 PM ET
+            </div>
+            <h3>the big beautiful bill: <em>what's actually in it for SNAP.</em></h3>
+            <p class="live-desc">Line-by-line on the House reconciliation bill's SNAP provisions. Work requirements, benefit adjustments, and what the CBO score doesn't tell you.</p>
+            <div class="live-time">Thursday, May 15 · 8:00 PM ET</div>
+          </div>
+        </div>
+
+        <div class="live-card">
+          <div class="date-block">
+            <div class="month">May</div>
+            <div class="day">22</div>
+            <div class="day-of-week">Thursday</div>
+          </div>
+          <div class="live-content">
+            <div class="live-meta">
+              <span class="live-dot"></span>
+              YouTube Live · 8 PM ET
+            </div>
+            <h3>medicaid block grants: <em>the evidence from TANF.</em></h3>
+            <p class="live-desc">What happens when you cap a federal entitlement? TANF ran this experiment starting in 1997. Here is what the data shows, thirty years on.</p>
+            <div class="live-time">Thursday, May 22 · 8:00 PM ET</div>
+          </div>
+        </div>
+      </div>
+
+      <header class="section-head" style="margin-top:96px;">
+        <div class="section-head-left">
+          <span class="label">Archive</span>
+          <h2>past <em>sessions.</em></h2>
+        </div>
+      </header>
+
+      <div class="live-grid">
+        <div class="live-card archived">
+          <div class="date-block">
+            <div class="month">May</div>
+            <div class="day">8</div>
+            <div class="day-of-week">Thursday</div>
+          </div>
+          <div class="live-content">
+            <div class="live-meta">
+              <span class="live-dot"></span>
+              VOD Available
+            </div>
+            <h3>snap benefit cuts: <em>who actually loses coverage.</em></h3>
+            <p class="live-desc">Walking through the proposed eligibility changes and modeling the household-level impacts across income deciles.</p>
+          </div>
+        </div>
+
+        <div class="live-card archived">
+          <div class="date-block">
+            <div class="month">May</div>
+            <div class="day">1</div>
+            <div class="day-of-week">Thursday</div>
+          </div>
+          <div class="live-content">
+            <div class="live-meta">
+              <span class="live-dot"></span>
+              VOD Available
+            </div>
+            <h3>Q&amp;A: work requirements across programs — <em>the evidence.</em></h3>
+            <p class="live-desc">Audience questions on SNAP, TANF, and Medicaid work requirements. Covering the research base on effectiveness, compliance costs, and coverage loss.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SubscribeBand />
+  <Footer />
+</Base>

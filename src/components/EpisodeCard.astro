@@ -1,0 +1,43 @@
+---
+interface Props {
+  title: string;
+  date: Date;
+  format: string;
+  runtime: string;
+  description: string;
+  tint?: 'blue' | 'red' | 'cream';
+  href?: string;
+  youtubeId?: string;
+}
+
+const { title, date, format, runtime, description, tint = 'blue', href = '#', youtubeId } = Astro.props;
+
+const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const thumbClass = tint === 'red' ? 'ep-thumb tint-red' : tint === 'cream' ? 'ep-thumb tint-cream' : 'ep-thumb';
+const badgeLabel = format === 'YouTube Live' ? 'Live' : 'Video essay';
+
+const thumbStyle = youtubeId
+  ? `background-image: url(https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg); background-size: cover; background-position: center;`
+  : '';
+---
+
+<article class="ep-card">
+  <a href={href} class="ep-card-link" aria-label={title}>
+    <div class={thumbClass} style={thumbStyle}>
+      {!youtubeId && <div class="thumb-pattern"></div>}
+      <span class="badge">{badgeLabel}</span>
+      <span class="ep-thumb-title" set:html={title}></span>
+      <span class="runtime">{runtime}</span>
+    </div>
+    <div class="ep-meta-line">
+      <span class="format">{format}</span>
+      <span class="divider"></span>
+      <span class="date">{dateStr}</span>
+    </div>
+    <h3 class="ep-card-title" set:html={description}></h3>
+  </a>
+</article>
+
+<style>
+  .ep-card-link { display: flex; flex-direction: column; flex: 1; }
+</style>
