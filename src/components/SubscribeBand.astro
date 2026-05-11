@@ -1,0 +1,41 @@
+---
+---
+
+<section class="subscribe-band on-blue" id="subscribe">
+  <div class="bg-v" aria-hidden="true">V</div>
+  <div class="subscribe-inner">
+    <div class="subscribe-text">
+      <span class="label">Evidently — monthly newsletter</span>
+      <h2>the evidence, <em>once a month.</em></h2>
+      <p>One essay. One topic. Translated from the federal program data into the language of the people who actually have to decide what to do with it.</p>
+    </div>
+    <div class="subscribe-form-wrap">
+      <form class="subscribe-form" id="subscribe-form">
+        <input type="email" name="email" placeholder="your@email.com" aria-label="Email address" required>
+        <button class="btn btn-red" type="submit">Subscribe</button>
+      </form>
+      <div class="subscribe-meta">
+        <span class="meta-item">Free, always</span>
+        <span class="meta-item">No padding</span>
+        <span class="meta-item">Unsubscribe anytime</span>
+      </div>
+      <div class="subscribe-success" id="subscribe-success" style="display:none;" role="alert">
+        <span style="color:var(--cream); font-style:italic; font-size:15px;">You're in. First essay on its way.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('subscribe-form') as HTMLFormElement;
+  const success = document.getElementById('subscribe-success');
+  if (form && success) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = (form.elements.namedItem('email') as HTMLInputElement).value;
+      if (!email) return;
+      form.style.display = 'none';
+      success.style.display = 'block';
+    });
+  }
+</script>

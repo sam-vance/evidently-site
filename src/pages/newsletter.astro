@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import SubscribeBand from '../components/SubscribeBand.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Newsletter — Evidently with Sam Vance"
+  description="A monthly essay translating federal program data into language policymakers and practitioners can actually use. Free, once a month, no padding."
+>
+  <Nav activePage="newsletter" />
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div>
+        <span class="label-text">Monthly · free · on Substack</span>
+        <h1>the <em>newsletter.</em></h1>
+      </div>
+      <p class="blurb">One essay, once a month. Federal program evidence translated into the language of the people who have to make decisions with it. No padding.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <header class="section-head">
+        <div class="section-head-left">
+          <span class="label">Latest essay</span>
+          <h2>most <em>recent.</em></h2>
+        </div>
+      </header>
+
+      <article class="pullquote-essay" style="max-width:760px; margin-bottom:64px;">
+        <span class="essay-label">May 2026</span>
+        <h3>what we owe the 23 families.</h3>
+        <p>In 1997, when TANF replaced AFDC, 68 of every 100 families with children in poverty received cash assistance. Today, that number is 23. The program didn't disappear. Block grants did exactly what block grants were designed to do.</p>
+        <p>Here is what the evidence says about where the other 45 families went — and what eight states are doing about it.</p>
+        <a class="readmore" href="https://substack.com" target="_blank" rel="noopener">Read on Substack →</a>
+      </article>
+
+      <header class="section-head">
+        <div class="section-head-left">
+          <span class="label">Archive</span>
+          <h2>all <em>essays.</em></h2>
+        </div>
+      </header>
+
+      <div style="border-top:0.5px solid var(--rule-cream);">
+        {[
+          { date: 'Apr 2026', title: 'the benefits cliff, mapped.', desc: 'How simultaneous program phase-outs create a net-income hole at common wage thresholds.' },
+          { date: 'Mar 2026', title: 'medicaid by the numbers.', desc: 'What the continuous-enrollment unwind data shows about coverage gaps, reinstatements, and the states that did it better.' },
+          { date: 'Feb 2026', title: 'administrative burden is a policy choice.', desc: 'A close look at what a 28-page application actually costs — in hours, households, and take-up rates.' },
+          { date: 'Jan 2026', title: 'why work requirements don\'t work.', desc: 'The complete research record on SNAP work requirements, from 1996 to 2024.' },
+        ].map(essay => (
+          <div class="newsletter-row" style="display:flex; gap:32px; padding:28px 0; border-bottom:0.5px solid var(--rule-cream); align-items:flex-start; transition:background 150ms ease;">
+            <span style="font-style:italic; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:var(--red-deep); opacity:0.8; min-width:80px; padding-top:4px;">{essay.date}</span>
+            <div>
+              <h3 style="font-size:22px; color:var(--blue); margin-bottom:8px;">{essay.title}</h3>
+              <p style="font-size:15px; font-style:italic; color:var(--blue-deep); opacity:0.7; line-height:1.5;">{essay.desc}</p>
+            </div>
+            <a href="https://substack.com" target="_blank" rel="noopener" style="margin-left:auto; flex-shrink:0; font-style:italic; font-size:13px; color:var(--red-deep); border-bottom:1px solid var(--red); padding-bottom:2px; align-self:center;">Read →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SubscribeBand />
+  <Footer />
+</Base>
