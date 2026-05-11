@@ -1,0 +1,52 @@
+---
+import Logo from './Logo.astro';
+
+interface Props {
+  activePage?: string;
+}
+const { activePage = '' } = Astro.props;
+
+const links = [
+  { href: '/episodes', label: 'Episodes', key: 'episodes' },
+  { href: '/live', label: 'Live', key: 'live' },
+  { href: '/newsletter', label: 'Newsletter', key: 'newsletter' },
+  { href: '/about', label: 'About', key: 'about' },
+  { href: '/consulting', label: 'Consulting', key: 'consulting' },
+];
+---
+
+<nav class="nav">
+  <div class="nav-inner">
+    <Logo />
+    <div class="nav-links" id="nav-links">
+      {links.map(link => (
+        <a
+          class={`nav-link${activePage === link.key ? ' active' : ''}`}
+          href={link.href}
+        >{link.label}</a>
+      ))}
+      <a class="btn btn-red btn-subscribe" href="#subscribe">Subscribe</a>
+    </div>
+    <button class="nav-mobile-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.querySelector('.nav-mobile-toggle') as HTMLButtonElement;
+  const links = document.getElementById('nav-links');
+  if (toggle && links) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      links.style.display = open ? '' : 'flex';
+      links.style.flexDirection = open ? '' : 'column';
+      links.style.position = open ? '' : 'absolute';
+      links.style.top = open ? '' : '72px';
+      links.style.left = open ? '' : '0';
+      links.style.right = open ? '' : '0';
+      links.style.background = open ? '' : 'rgba(245,240,232,0.98)';
+      links.style.padding = open ? '' : '16px 20px 24px';
+      links.style.borderBottom = open ? '' : '0.5px solid var(--rule-cream)';
+    });
+  }
+</script>

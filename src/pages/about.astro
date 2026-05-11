@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import SubscribeBand from '../components/SubscribeBand.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="About — Evidently with Sam Vance"
+  description="Sam Vance is a federal program evaluator, policy analyst, and the creator of Evidently — a media brand and consulting practice on poverty in America and the federal social safety net."
+>
+  <Nav activePage="about" />
+
+  <section class="about-strip" style="border-top:none; padding-top:0;">
+    <div class="about-inner" style="padding-top:96px;">
+      <div class="about-photo">
+        <span class="corner-mark">V</span>
+        <span class="ph-label">Portrait — Sam Vance, on the record</span>
+      </div>
+      <div class="about-content">
+        <span class="label" style="color:var(--red-deep); display:block; margin-bottom:14px;">About Sam Vance</span>
+        <h2>a decade inside <em>these programs.</em></h2>
+        <p>I spent ten years running federal evaluations of public-service programs and providing technical assistance to SNAP and TANF programs at state and local level.</p>
+        <p>Evidently is what I made when I realized the research was sitting in PDFs that nobody outside the field reads, while the public conversation about poverty in America was running on assumptions the evidence had already retired. It is a video essay channel, a monthly newsletter, and a consulting practice — the same questions, three registers.</p>
+        <p>I am not selling a worldview. I am translating the data.</p>
+        <div class="about-bio-meta">
+          <div class="item"><label>Training</label><span>MPP, public policy &amp; econometrics</span></div>
+          <div class="item"><label>Federal career</label><span>10 yrs — SNAP, TANF, program evaluation</span></div>
+          <div class="item"><label>Now based</label><span>Washington, D.C.</span></div>
+          <div class="item"><label>Published in</label><span>peer-reviewed &amp; agency briefs</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--cream-warm); border-top:0.5px solid var(--rule-cream);">
+    <div class="section-inner" style="max-width:900px;">
+      <header class="section-head">
+        <div class="section-head-left">
+          <span class="label">Background</span>
+          <h2>federal career &amp; <em>credentials.</em></h2>
+        </div>
+      </header>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px;">
+        <div>
+          <h3 style="font-size:18px; margin-bottom:14px; color:var(--blue);">Federal program work</h3>
+          <p style="font-size:16px; line-height:1.65; color:var(--blue-deep); opacity:0.8;">Ten years conducting federal evaluations of SNAP, TANF, and related public-service programs. Technical assistance to state agencies on program design, evaluation methodology, and evidence synthesis.</p>
+        </div>
+        <div>
+          <h3 style="font-size:18px; margin-bottom:14px; color:var(--blue);">Academic &amp; applied work</h3>
+          <p style="font-size:16px; line-height:1.65; color:var(--blue-deep); opacity:0.8;">MPP with concentration in public policy and econometrics. Peer-reviewed publications and agency briefs on benefit access, program take-up, and administrative burden in federal safety-net programs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <SubscribeBand />
+  <Footer />
+</Base>
